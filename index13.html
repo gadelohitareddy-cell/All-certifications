@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI KYC Identity Verification System</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background:#020617;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:35px;
+z-index:1000;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+.navbar a:hover{
+color:#38bdf8;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background-image:url("https://www.prabhatkhabar.com/wp-content/uploads/2024/01/artificial-intelligence-new-1-1.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.heroBox{
+background:rgba(0,0,0,0.65);
+padding:50px;
+border-radius:12px;
+max-width:850px;
+}
+
+.hero h1{
+font-size:44px;
+margin-bottom:20px;
+}
+
+/* SECTIONS */
+
+.section{
+padding:100px 10%;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+/* IMAGE GRID */
+
+.imageGrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+.imageGrid img{
+width:100%;
+border-radius:10px;
+}
+
+/* SPLIT SECTION */
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+margin-top:40px;
+}
+
+.row img{
+width:100%;
+border-radius:10px;
+}
+
+/* TECHNOLOGY */
+
+.techButtons button{
+padding:12px 20px;
+background:#facc15;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin-right:10px;
+}
+
+/* UPLOAD */
+
+.uploadBox{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+width:350px;
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:6px;
+width:100%;
+}
+
+button{
+padding:12px 20px;
+background:#22c55e;
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+.success{color:#4ade80;}
+.fraud{color:#f87171;}
+
+footer{
+text-align:center;
+padding:30px;
+background:#020617;
+margin-top:60px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#documents">Documents</a>
+<a href="#upload">Upload</a>
+<a href="#technology">Technology</a>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="heroBox">
+
+<h1>AI Powered Identity Verification & Fraud Detection</h1>
+
+<p>
+Advanced AI system that verifies Aadhaar, PAN, Voter ID and other
+government identity documents using machine learning,
+computer vision and NLP for secure KYC onboarding.
+</p>
+
+<button onclick="scrollToUpload()">Start Verification</button>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+
+<h2>System Features</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>AI Identity Verification</h3>
+<p>Automatically extracts identity details from government documents.</p>
+</div>
+
+<div class="card">
+<h3>Fraud Detection</h3>
+<p>Machine learning detects fake or manipulated identity documents.</p>
+</div>
+
+<div class="card">
+<h3>Secure Compliance</h3>
+<p>Supports regulatory KYC and AML verification standards.</p>
+</div>
+
+<div class="card">
+<h3>Digital Onboarding</h3>
+<p>Users can complete identity verification remotely.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- DOCUMENT SHOWCASE -->
+
+<section class="section" id="documents">
+
+<h2>KYC Identity Documents</h2>
+
+<div class="imageGrid">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqjzN8ZoaK1v_b2eH0g_baOlVsUVA7jXE7GA&s">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqS7C96jbd4wuuH_XE9hTj2R7BzJ-YnA5rQ&s">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSe9XrVNnvaupNsJ_P1dfFaRayS0_uJ8_lVQ&s">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi8nf9cLeVm-kfOLy7sNX9XYVHkxWPe1xoWg&s">
+
+</div>
+
+</section>
+
+<!-- FRAUD DETECTION VISUAL -->
+
+<section class="section">
+
+<div class="row">
+
+<img src="https://kyckart.com/_next/image?url=%2Fimages%2Fblog%2FAadhaarMisused.jpg&w=3840&q=75">
+
+<div>
+
+<h2>Identity Fraud Detection</h2>
+
+<p>
+The system analyzes identity documents using computer vision
+and deep learning to detect manipulated images,
+duplicate identities and suspicious patterns
+during financial onboarding.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- UPLOAD -->
+
+<section class="section" id="upload">
+
+<h2>KYC Verification Demo</h2>
+
+<div class="uploadBox">
+
+<input type="file" id="fileUpload">
+
+<button onclick="verifyDoc()">Run AI Verification</button>
+
+<br><br>
+
+<img id="preview" width="250">
+
+<p id="status"></p>
+
+</div>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section class="section" id="technology">
+
+<h2>AI Technology Pipeline</h2>
+
+<div class="techButtons">
+
+<button onclick="tech('nlp')">NLP</button>
+<button onclick="tech('cv')">Computer Vision</button>
+<button onclick="tech('ml')">Machine Learning</button>
+<button onclick="tech('ai')">AI Integration</button>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<ul id="techText"></ul>
+
+</div>
+
+</section>
+
+<footer>
+
+AI Powered Identity Verification & Fraud Detection System
+
+</footer>
+
+<script>
+
+function scrollToUpload(){
+document.getElementById("upload").scrollIntoView()
+}
+
+function verifyDoc(){
+
+let file=document.getElementById("fileUpload").files[0]
+
+if(file){
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+document.getElementById("preview").src=e.target.result
+}
+
+reader.readAsDataURL(file)
+
+let fraud=Math.random()
+
+if(fraud>0.5){
+document.getElementById("status").innerHTML="<span class='success'>Document Verified Successfully</span>"
+}
+else{
+document.getElementById("status").innerHTML="<span class='fraud'>Possible Fraud Detected</span>"
+}
+
+}
+
+}
+
+function tech(type){
+
+let data={
+
+nlp:[
+"Extract identity information using OCR.",
+"Recognize names, date of birth and address.",
+"Analyze textual patterns inside documents.",
+"Validate document text formats.",
+"Improve extraction accuracy using AI models."
+],
+
+cv:[
+"Analyze visual document structure.",
+"Detect image tampering or manipulation.",
+"Recognize government logos.",
+"Validate official document layout.",
+"Deep learning based image classification."
+],
+
+ml:[
+"Predict fraud probability using ML models.",
+"Detect abnormal onboarding behaviour.",
+"Identify duplicate identities.",
+"Train models on fraud datasets.",
+"Improve detection accuracy continuously."
+],
+
+ai:[
+"Combine NLP and CV results.",
+"Run fraud detection algorithms.",
+"Generate verification confidence score.",
+"Automate KYC verification decisions.",
+"Alert suspicious identities."
+]
+
+}
+
+let list=""
+
+data[type].forEach(p=>{
+list+="<li>"+p+"</li>"
+})
+
+document.getElementById("techText").innerHTML=list
+
+}
+
+</script>
+
+</body>
+</html>

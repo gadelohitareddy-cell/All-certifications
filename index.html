@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered Identity Verification for KYC</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#0f172a;
+color:white;
+}
+
+header{
+background:linear-gradient(90deg,#2563eb,#7c3aed);
+padding:30px;
+text-align:center;
+}
+
+header h1{
+margin:0;
+font-size:32px;
+}
+
+nav{
+background:#1e293b;
+padding:10px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+section{
+padding:40px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:10px;
+margin:20px 0;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.tech-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.tech{
+background:#334155;
+padding:20px;
+border-radius:10px;
+text-align:center;
+}
+
+.modules{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.module{
+background:#334155;
+padding:20px;
+border-radius:10px;
+}
+
+footer{
+background:#020617;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+button{
+background:#7c3aed;
+border:none;
+padding:10px 20px;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#9333ea;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AI-Powered Identity Verification and Fraud Detection</h1>
+<p>KYC & AML Compliance System</p>
+</header>
+
+<nav>
+<a href="#objective">Objective</a>
+<a href="#tech">Technology</a>
+<a href="#modules">Modules</a>
+</nav>
+
+<section id="objective">
+<div class="container">
+
+<div class="card">
+<h2>Core Objective</h2>
+
+<p>
+Develop an AI-driven identity verification system designed for
+Banking, Financial Services and Insurance sectors to strengthen
+KYC and AML compliance. The system uses Artificial Intelligence
+to verify customer identities, detect fraudulent documents,
+and improve trust in digital onboarding.
+</p>
+
+</div>
+
+</div>
+</section>
+
+<section id="tech">
+<div class="container">
+
+<h2>Technology Stack</h2>
+
+<div class="tech-grid">
+
+<div class="tech">
+<h3>Graph Neural Networks</h3>
+<p>Detect suspicious connections between identities.</p>
+</div>
+
+<div class="tech">
+<h3>Natural Language Processing</h3>
+<p>Analyze text from KYC documents.</p>
+</div>
+
+<div class="tech">
+<h3>Computer Vision</h3>
+<p>Verify document authenticity and detect tampering.</p>
+</div>
+
+<div class="tech">
+<h3>Azure OpenAI</h3>
+<p>AI models for intelligent verification.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="modules">
+<div class="container">
+
+<h2>Project Modules</h2>
+
+<div class="modules">
+
+<div class="module">
+<h3>Module 1</h3>
+<p>Data Collection and Preprocessing of KYC documents including
+Aadhaar cards, address proofs and identity records.</p>
+</div>
+
+<div class="module">
+<h3>Module 2</h3>
+<p>AI Model Development using NLP, Computer Vision and
+Graph Neural Networks for identity verification.</p>
+</div>
+
+<div class="module">
+<h3>Module 3</h3>
+<p>Fraud Detection System that identifies suspicious
+patterns and fake identities.</p>
+</div>
+
+<div class="module">
+<h3>Module 4</h3>
+<p>Model Evaluation, performance analysis and continuous
+improvement of the AI system.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+<div class="card">
+<h2>Try Demo</h2>
+
+<p>Click the button to simulate identity verification.</p>
+
+<button onclick="verify()">Run Verification</button>
+
+<p id="result"></p>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>AI-Powered KYC Compliance System | Project Demo</p>
+</footer>
+
+<script>
+
+function verify(){
+document.getElementById("result").innerHTML =
+"Identity verification process started using AI models.";
+}
+
+</script>
+
+</body>
+</html>

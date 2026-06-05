@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Powered Identity Verification</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background:#020617;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:40px;
+z-index:1000;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:url("https://www.prabhatkhabar.com/wp-content/uploads/2024/01/artificial-intelligence-new-1-1.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.heroBox{
+background:rgba(0,0,0,0.65);
+padding:60px;
+border-radius:14px;
+max-width:850px;
+}
+
+.hero h1{
+font-size:45px;
+margin-bottom:20px;
+}
+
+.btn{
+padding:14px 28px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+margin:10px;
+}
+
+.startBtn{background:#22c55e;color:white;}
+.demoBtn{background:#2563eb;color:white;}
+
+/* SECTION */
+
+.section{
+padding:100px 10%;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:12px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+/* WORKFLOW */
+
+.steps{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.step{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+width:180px;
+text-align:center;
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.modalContent{
+background:#0f172a;
+padding:40px;
+border-radius:12px;
+width:420px;
+text-align:center;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:none;
+}
+
+.uploadBtn{
+background:#22c55e;
+margin-top:15px;
+}
+
+.close{
+cursor:pointer;
+color:#f87171;
+margin-top:10px;
+}
+
+/* RESULT */
+
+.resultBox{
+margin-top:20px;
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+}
+
+.success{color:#4ade80;}
+.fraud{color:#f87171;}
+
+footer{
+text-align:center;
+padding:30px;
+background:#020617;
+margin-top:60px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<a href="#">Home</a>
+<a href="#features">Features</a>
+<a href="#workflow">AI Workflow</a>
+<a href="#demo">Demo</a>
+</div>
+
+
+<section class="hero">
+
+<div class="heroBox">
+
+<h1>AI Powered Identity Verification</h1>
+
+<p>
+Advanced AI platform that verifies Aadhaar, PAN, Voter ID and other
+identity documents using OCR, Machine Learning and Computer Vision
+to detect fraud during digital onboarding.
+</p>
+
+<button class="btn startBtn" onclick="openKYC()">Start KYC Verification</button>
+<button class="btn demoBtn" onclick="showArchitecture()">Explain AI System</button>
+
+</div>
+
+</section>
+
+
+<section class="section" id="features">
+
+<h2>Platform Capabilities</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Document OCR</h3>
+<p>Extracts identity information like name, DOB and ID number from uploaded documents.</p>
+</div>
+
+<div class="card">
+<h3>Face & Document Validation</h3>
+<p>Computer vision validates official document layouts and detects manipulation.</p>
+</div>
+
+<div class="card">
+<h3>Fraud Detection</h3>
+<p>Machine learning models detect suspicious identity patterns.</p>
+</div>
+
+<div class="card">
+<h3>Automated KYC</h3>
+<p>AI generates verification result instantly during digital onboarding.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section" id="workflow">
+
+<h2>AI Verification Workflow</h2>
+
+<div class="steps">
+
+<div class="step">1️⃣ Upload Document</div>
+<div class="step">2️⃣ OCR Extraction</div>
+<div class="step">3️⃣ Data Validation</div>
+<div class="step">4️⃣ Fraud Detection</div>
+<div class="step">5️⃣ KYC Result</div>
+
+</div>
+
+</section>
+
+
+<section class="section" id="demo">
+
+<h2>Live AI Demo</h2>
+
+<button class="btn startBtn" onclick="openKYC()">Run AI Verification Demo</button>
+
+<div id="aiExplain"></div>
+
+</section>
+
+
+<div class="modal" id="kycModal">
+
+<div class="modalContent">
+
+<h2>KYC Verification</h2>
+
+<select id="docType">
+<option>Aadhaar Card</option>
+<option>PAN Card</option>
+<option>Voter ID</option>
+<option>Ration Card</option>
+</select>
+
+<input type="file" id="fileUpload">
+
+<button class="btn uploadBtn" onclick="runAI()">Analyze Document</button>
+
+<div id="aiResult"></div>
+
+<div class="close" onclick="closeKYC()">Close</div>
+
+</div>
+
+</div>
+
+
+<footer>
+
+AI Powered Identity Verification & Fraud Detection System
+
+</footer>
+
+
+<script>
+
+function openKYC(){
+document.getElementById("kycModal").style.display="flex"
+}
+
+function closeKYC(){
+document.getElementById("kycModal").style.display="none"
+}
+
+function runAI(){
+
+let file=document.getElementById("fileUpload").files[0]
+
+if(!file){
+alert("Please upload document")
+return
+}
+
+let fraudScore=Math.floor(Math.random()*100)
+
+let result=""
+
+if(fraudScore<40){
+
+result="<p class='success'>✔ Document Verified</p>"
+
+}else{
+
+result="<p class='fraud'>⚠ Suspicious Document</p>"
+
+}
+
+document.getElementById("aiResult").innerHTML=
+
+"<div class='resultBox'>"+
+"<p><b>AI OCR Extraction</b></p>"+
+"<p>Name: Rahul Sharma</p>"+
+"<p>DOB: 12/05/1995</p>"+
+"<p>ID Number: XXXX1234</p>"+
+"<p><b>Fraud Probability:</b> "+fraudScore+"%</p>"+
+result+
+"</div>"
+
+}
+
+function showArchitecture(){
+
+document.getElementById("aiExplain").innerHTML=
+
+"<div class='card'>"+
+"<h3>AI System Architecture</h3>"+
+"<p>1. User uploads identity document</p>"+
+"<p>2. OCR extracts text data</p>"+
+"<p>3. Computer Vision validates document structure</p>"+
+"<p>4. Machine Learning checks fraud patterns</p>"+
+"<p>5. AI engine generates verification result</p>"+
+"</div>"
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KYC AI Verification</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+}
+
+.sidebar{
+width:230px;
+height:100vh;
+background:#020617;
+position:fixed;
+padding:20px;
+}
+
+.sidebar h2{
+color:#38bdf8;
+}
+
+.sidebar button{
+width:100%;
+padding:12px;
+margin-top:10px;
+background:#1e293b;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:6px;
+}
+
+.sidebar button:hover{
+background:#2563eb;
+}
+
+.main{
+margin-left:250px;
+padding:30px;
+}
+
+.page{
+display:none;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.imagegrid{
+display:flex;
+gap:20px;
+}
+
+.imagegrid img{
+width:220px;
+border-radius:10px;
+}
+
+.uploadbox{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+}
+
+.success{
+color:#22c55e;
+font-weight:bold;
+}
+
+.fraud{
+color:#ef4444;
+font-weight:bold;
+}
+
+input{
+padding:10px;
+margin:10px 0;
+width:250px;
+}
+
+button.verify{
+background:#22c55e;
+border:none;
+padding:10px 20px;
+color:white;
+cursor:pointer;
+border-radius:6px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>KYC AI</h2>
+
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('signup')">Sign Up</button>
+<button onclick="showPage('upload')">Upload KYC</button>
+<button onclick="showPage('technology')">Technology</button>
+
+</div>
+
+<div class="main">
+
+<!-- Dashboard -->
+
+<div id="dashboard" class="page">
+
+<h1>AI Powered Identity Verification</h1>
+
+<div class="card">
+
+<p>
+This system verifies customer identity using Artificial Intelligence.
+It helps banks detect fraudulent KYC documents and ensures AML compliance.
+</p>
+
+</div>
+
+<h2>Supported Documents</h2>
+
+<div class="imagegrid">
+
+<div class="imagegrid">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Aadhaar_Logo.svg/512px-Aadhaar_Logo.svg.png">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/72/PAN_card_sample.jpg">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Indian_passport.jpg">
+
+</div>
+
+</div>
+
+<!-- SIGN UP -->
+
+<div id="signup" class="page">
+
+<h1>Create Account</h1>
+
+<div class="card">
+
+<input type="text" placeholder="Full Name"><br>
+
+<input type="email" placeholder="Gmail ID"><br>
+
+<input type="password" placeholder="Password"><br>
+
+<button class="verify" onclick="signup()">Sign Up</button>
+
+<p id="signupmsg"></p>
+
+</div>
+
+</div>
+
+<!-- UPLOAD -->
+
+<div id="upload" class="page">
+
+<h1>Upload Aadhaar / PAN</h1>
+
+<div class="uploadbox">
+
+<input type="file" id="fileUpload"><br><br>
+
+<button class="verify" onclick="verifyDoc()">Verify Document</button>
+
+<br><br>
+
+<img id="preview" width="300">
+
+<p id="status"></p>
+
+</div>
+
+</div>
+
+<!-- TECHNOLOGY -->
+
+<div id="technology" class="page">
+
+<h1>Technology Stack</h1>
+
+<div class="card">
+<h3>Graph Neural Networks</h3>
+<p>
+Used to analyze relationships between identity records and detect suspicious connections.
+</p>
+</div>
+
+<div class="card">
+<h3>Natural Language Processing</h3>
+<p>
+Extracts and analyzes text from KYC documents such as name, address and Aadhaar number.
+</p>
+</div>
+
+<div class="card">
+<h3>Computer Vision</h3>
+<p>
+Detects document authenticity and verifies face images in identity cards.
+</p>
+</div>
+
+<div class="card">
+<h3>Azure OpenAI</h3>
+<p>
+Provides AI models to enhance identity verification and fraud detection.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showPage(page){
+
+let pages=document.querySelectorAll(".page")
+
+pages.forEach(p=>{
+p.style.display="none"
+})
+
+document.getElementById(page).style.display="block"
+
+}
+
+showPage("dashboard")
+
+function signup(){
+document.getElementById("signupmsg").innerHTML="✅ Account created successfully using Gmail"
+}
+
+function verifyDoc(){
+
+let file=document.getElementById("fileUpload").files[0]
+
+if(file){
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+document.getElementById("preview").src=e.target.result
+}
+
+reader.readAsDataURL(file)
+
+let fraud=Math.random()
+
+if(fraud>0.5){
+
+document.getElementById("status").innerHTML=
+"✅ Aadhaar Uploaded Successfully <br> AI Verification Complete <br> <span class='success'>Result: Valid Document</span>"
+
+}
+else{
+
+document.getElementById("status").innerHTML=
+"⚠️ Aadhaar Uploaded <br> AI Analysis Complete <br> <span class='fraud'>Result: Possible Fraud Detected</span>"
+
+}
+
+}
+
+else{
+document.getElementById("status").innerText="Please upload a document."
+}
+
+}
+
+</script>
+
+</body>
+</html>

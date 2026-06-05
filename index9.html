@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Powered KYC Verification</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:#0f172a;
+color:white;
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,0.8);
+backdrop-filter:blur(10px);
+display:flex;
+justify-content:center;
+gap:40px;
+padding:15px;
+z-index:1000;
+}
+
+.navbar a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.3s;
+}
+
+.navbar a:hover{
+color:#38bdf8;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background-image:url("https://www.prabhatkhabar.com/wp-content/uploads/2024/01/artificial-intelligence-new-1-1.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background:rgba(0,0,0,0.6);
+}
+
+.heroContent{
+position:relative;
+max-width:800px;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:18px;
+opacity:0.9;
+line-height:1.6;
+}
+
+.hero button{
+margin-top:25px;
+padding:15px 30px;
+background:#2563eb;
+border:none;
+border-radius:8px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* SECTION */
+
+.section{
+padding:100px 10%;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:12px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+/* FEATURE BACKGROUND */
+
+.featureBg{
+background-image:url("https://evincedev.com/blog/ai-in-fraud-detection-and-prevention/");
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.featureBg::before{
+content:"";
+position:absolute;
+top:0;
+bottom:0;
+left:0;
+right:0;
+background:rgba(0,0,0,0.7);
+}
+
+.featureBg .content{
+position:relative;
+}
+
+/* UPLOAD */
+
+.uploadBox{
+background:#1e293b;
+padding:35px;
+border-radius:12px;
+max-width:420px;
+margin:auto;
+}
+
+input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:6px;
+margin-top:10px;
+}
+
+button{
+margin-top:15px;
+padding:12px 20px;
+background:#22c55e;
+border:none;
+border-radius:6px;
+cursor:pointer;
+color:white;
+}
+
+/* TECH */
+
+.techButtons button{
+background:#facc15;
+color:black;
+margin-right:10px;
+}
+
+/* IMAGE ROW */
+
+.imageRow{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+.imageRow img{
+width:100%;
+border-radius:10px;
+}
+
+/* FRAUD SECTION */
+
+.fraudBg{
+background-image:url("https://kyckart.com/_next/image?url=%2Fimages%2Fblog%2FAadhaarMisused.jpg&w=3840&q=75");
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.fraudBg::before{
+content:"";
+position:absolute;
+top:0;
+bottom:0;
+left:0;
+right:0;
+background:rgba(0,0,0,0.75);
+}
+
+.fraudBg .content{
+position:relative;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:40px;
+background:#020617;
+margin-top:60px;
+}
+
+.success{color:#4ade80;}
+.fraud{color:#f87171;}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#upload">Upload</a>
+<a href="#technology">Technology</a>
+<a href="#fraud">Fraud Detection</a>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="heroContent">
+
+<h1>AI Powered Identity Verification</h1>
+
+<p>
+Advanced AI driven identity verification and fraud detection platform
+designed for digital KYC compliance. The system leverages Artificial
+Intelligence technologies including computer vision, natural language
+processing and machine learning to analyze government identity
+documents and detect suspicious patterns.
+</p>
+
+<button onclick="scrollToUpload()">Start Verification</button>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section featureBg" id="features">
+
+<div class="content">
+
+<h2>System Features</h2>
+
+<br>
+
+<div class="cards">
+
+<div class="card">
+<h3>AI Identity Verification</h3>
+<p>Automatically verifies Aadhaar, PAN, Ration card and Voter ID.</p>
+</div>
+
+<div class="card">
+<h3>Fraud Detection Engine</h3>
+<p>Detects fake identity documents using AI algorithms.</p>
+</div>
+
+<div class="card">
+<h3>Secure Digital Onboarding</h3>
+<p>Customers can complete KYC digitally without visiting banks.</p>
+</div>
+
+<div class="card">
+<h3>Regulatory Compliance</h3>
+<p>Ensures KYC and AML regulatory compliance.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- UPLOAD -->
+
+<section class="section" id="upload">
+
+<h2>KYC Document Upload</h2>
+
+<br>
+
+<div class="uploadBox">
+
+<input type="file" id="fileUpload">
+
+<button onclick="verifyDoc()">Run AI Verification</button>
+
+<br><br>
+
+<img id="preview" width="300">
+
+<p id="status"></p>
+
+</div>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section class="section" id="technology">
+
+<h2>Technology Pipeline</h2>
+
+<br>
+
+<div class="techButtons">
+
+<button onclick="tech('nlp')">NLP</button>
+<button onclick="tech('cv')">Computer Vision</button>
+<button onclick="tech('ml')">Machine Learning</button>
+<button onclick="tech('ai')">AI Integration</button>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<ul id="techText"></ul>
+
+</div>
+
+</section>
+
+<!-- FRAUD -->
+
+<section class="section fraudBg" id="fraud">
+
+<div class="content">
+
+<h2>Identity Fraud Prevention</h2>
+
+<p>
+The system analyzes identity documents and user behavior patterns to
+detect suspicious activities such as duplicate identities, forged
+documents and identity theft attempts. AI models continuously improve
+detection accuracy by learning from large datasets.
+</p>
+
+<div class="imageRow">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7AG9BcZykrLS3qP1axIaaNs8kb_0MMt_DsQ&s">
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+AI Powered Identity Verification and Fraud Detection System
+
+</footer>
+
+<script>
+
+function scrollToUpload(){
+document.getElementById("upload").scrollIntoView()
+}
+
+function verifyDoc(){
+
+let file=document.getElementById("fileUpload").files[0]
+
+if(file){
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+document.getElementById("preview").src=e.target.result
+}
+
+reader.readAsDataURL(file)
+
+let fraud=Math.random()
+
+if(fraud>0.5){
+document.getElementById("status").innerHTML="<span class='success'>Document Verified Successfully</span>"
+}
+else{
+document.getElementById("status").innerHTML="<span class='fraud'>Possible Fraud Detected</span>"
+}
+
+}
+
+}
+
+function tech(type){
+
+let data={
+
+nlp:[
+"Extracts textual information from identity documents using OCR.",
+"Recognizes fields like name, address, date of birth and ID numbers.",
+"Processes document text patterns for validation.",
+"Identifies missing or suspicious textual patterns.",
+"Improves identity extraction accuracy through AI models."
+],
+
+cv:[
+"Analyzes visual structure of identity documents.",
+"Detects image manipulation or tampering.",
+"Recognizes official document logos and seals.",
+"Verifies background security patterns.",
+"Uses deep learning models for document classification."
+],
+
+ml:[
+"Detects suspicious identity relationships.",
+"Analyzes abnormal onboarding behavior.",
+"Identifies duplicate identities across databases.",
+"Predicts fraud probability using trained models.",
+"Continuously learns from historical fraud data."
+],
+
+ai:[
+"Combines NLP and Computer Vision outputs.",
+"Runs machine learning fraud detection models.",
+"Evaluates identity authenticity score.",
+"Automates KYC verification decisions.",
+"Generates fraud alerts for suspicious identities."
+]
+
+}
+
+let list=""
+
+data[type].forEach(p=>{
+list+="<li>"+p+"</li>"
+})
+
+document.getElementById("techText").innerHTML=list
+
+}
+
+</script>
+
+</body>
+</html>

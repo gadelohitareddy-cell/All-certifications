@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Powered KYC Verification</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:240px;
+height:100vh;
+background:#020617;
+position:fixed;
+padding:20px;
+}
+
+.sidebar h2{
+color:#38bdf8;
+}
+
+.sidebar button{
+width:100%;
+padding:12px;
+margin-top:10px;
+background:#1e293b;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:8px;
+font-size:15px;
+}
+
+.sidebar button:hover{
+background:#2563eb;
+}
+
+/* Main */
+
+.main{
+margin-left:260px;
+padding:30px;
+}
+
+/* Pages */
+
+.page{
+display:none;
+padding:20px;
+border-radius:10px;
+}
+
+/* Different page colors */
+
+#dashboard{background:#1e293b;}
+#signup{background:#134e4a;}
+#upload{background:#312e81;}
+#modules{background:#7c2d12;}
+#technology{background:#1e3a8a;}
+#about{background:#581c87;}
+
+/* Cards */
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+/* Buttons */
+
+.docbtn{
+background:#22c55e;
+border:none;
+padding:12px 20px;
+margin:10px;
+cursor:pointer;
+border-radius:6px;
+color:white;
+font-size:15px;
+}
+
+.docbtn:hover{
+background:#16a34a;
+}
+
+.verify{
+background:#22c55e;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+border-radius:6px;
+color:white;
+}
+
+/* Inputs */
+
+input{
+padding:10px;
+margin:10px 0;
+width:260px;
+border:none;
+border-radius:6px;
+}
+
+.success{
+color:#4ade80;
+}
+
+.fraud{
+color:#f87171;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2>KYC AI</h2>
+
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('signup')">User Registration</button>
+<button onclick="showPage('upload')">Upload KYC</button>
+<button onclick="showPage('modules')">Project Modules</button>
+<button onclick="showPage('technology')">Technology</button>
+<button onclick="showPage('about')">About System</button>
+
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="page">
+
+<h1>AI Powered Identity Verification System</h1>
+
+<div class="card">
+
+<p>
+This platform demonstrates an Artificial Intelligence based identity verification system designed for Banking,
+Financial Services and Insurance institutions. The objective of the system is to simplify KYC verification while
+simultaneously detecting fraudulent identities using machine learning models. The system analyzes uploaded
+documents, extracts important identity information and verifies authenticity. It ensures regulatory compliance
+with Anti Money Laundering policies and improves the efficiency of onboarding customers. Using automation,
+financial institutions can significantly reduce manual verification efforts and detect suspicious behavior
+patterns in real time. The platform integrates AI technologies to create a reliable and scalable digital
+identity verification solution.
+</p>
+
+</div>
+
+<h2>Select Document Type</h2>
+
+<button class="docbtn" onclick="docInfo('aadhaar')">Aadhaar Verification</button>
+<button class="docbtn" onclick="docInfo('pan')">PAN Card Verification</button>
+<button class="docbtn" onclick="docInfo('voter')">Voter ID Verification</button>
+
+<p id="docText"></p>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signup" class="page">
+
+<h1>User Registration</h1>
+
+<div class="card">
+
+<p>
+The registration module allows new users to create their account before submitting KYC documents.
+During this stage basic personal details are collected including full name, email address and password.
+This ensures that every user has a secure identity in the system before identity verification begins.
+The system can also be extended to include phone number verification and OTP authentication to ensure
+higher security. Once registration is completed successfully, users will be able to upload their KYC
+documents and track verification status. This module demonstrates how onboarding works in modern digital
+banking systems where customer accounts are created digitally without visiting a physical branch.
+</p>
+
+<input type="text" placeholder="Full Name"><br>
+<input type="email" placeholder="Email Address"><br>
+<input type="password" placeholder="Password"><br>
+
+<button class="verify" onclick="signup()">Create Account</button>
+
+<p id="signupmsg"></p>
+
+</div>
+
+</div>
+
+<!-- UPLOAD -->
+
+<div id="upload" class="page">
+
+<h1>KYC Document Upload</h1>
+
+<div class="card">
+
+<p>
+In this module the user uploads identity documents such as Aadhaar, PAN card or Voter ID.
+Once the document is uploaded the AI system begins analyzing the content of the file.
+Computer Vision algorithms inspect the visual features of the document to detect tampering
+or manipulation. Natural Language Processing techniques extract text fields such as name,
+date of birth and address. These extracted details are validated against known identity
+patterns to ensure authenticity. If suspicious inconsistencies are detected the system
+raises an alert indicating possible identity fraud.
+</p>
+
+<input type="file" id="fileUpload"><br>
+
+<button class="verify" onclick="verifyDoc()">Run AI Verification</button>
+
+<br><br>
+
+<img id="preview" width="300">
+
+<p id="status"></p>
+
+</div>
+
+</div>
+
+<!-- MODULES -->
+
+<div id="modules" class="page">
+
+<h1>Project Modules</h1>
+
+<div class="card">
+
+<p>
+The system is divided into four main modules. The first module focuses on data collection
+from user identity documents and other input sources. The second module performs automated
+identity verification using artificial intelligence techniques. The third module analyzes
+relationships between identity records to detect potential fraud patterns. Finally the
+fourth module ensures regulatory compliance with KYC and AML requirements while generating
+monitoring reports for financial institutions. Each module contributes to building a
+complete AI powered verification pipeline capable of processing large volumes of
+customer identity data.
+</p>
+
+</div>
+
+</div>
+
+<!-- TECHNOLOGY -->
+
+<div id="technology" class="page">
+
+<h1>Technology Stack</h1>
+
+<div class="card">
+
+<p>
+This project integrates multiple Artificial Intelligence technologies to create a
+powerful identity verification system. Graph Neural Networks are used to analyze
+relationships between identities and detect fraud rings or suspicious connections.
+Natural Language Processing is applied to extract structured text information from
+identity documents. Computer Vision algorithms inspect document images to verify
+authenticity and detect tampering. The Azure OpenAI platform provides advanced
+language models capable of assisting with intelligent decision making and fraud
+analysis. By combining these technologies the system becomes capable of performing
+high accuracy digital identity verification at scale.
+</p>
+
+</div>
+
+</div>
+
+<!-- ABOUT -->
+
+<div id="about" class="page">
+
+<h1>About the System</h1>
+
+<div class="card">
+
+<p>
+AI Powered Identity Verification and Fraud Detection is an innovative approach
+designed to improve the reliability of digital onboarding systems in the financial
+sector. Traditional manual KYC verification processes are slow and vulnerable to
+human error. By integrating artificial intelligence the verification process becomes
+faster, more accurate and capable of detecting fraud patterns that are difficult
+for humans to identify. This project demonstrates how AI technologies can transform
+the compliance landscape by enabling secure, automated and scalable identity
+verification for millions of users.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showPage(page){
+
+let pages=document.querySelectorAll(".page")
+
+pages.forEach(p=>{
+p.style.display="none"
+})
+
+document.getElementById(page).style.display="block"
+
+}
+
+showPage("dashboard")
+
+function signup(){
+document.getElementById("signupmsg").innerHTML="Account created successfully."
+}
+
+function verifyDoc(){
+
+let file=document.getElementById("fileUpload").files[0]
+
+if(file){
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+document.getElementById("preview").src=e.target.result
+}
+
+reader.readAsDataURL(file)
+
+let fraud=Math.random()
+
+if(fraud>0.5){
+document.getElementById("status").innerHTML="<span class='success'>AI Result: Document appears authentic.</span>"
+}
+
+else{
+document.getElementById("status").innerHTML="<span class='fraud'>AI Warning: Possible fraud detected.</span>"
+}
+
+}
+
+}
+
+function docInfo(type){
+
+const text={
+
+aadhaar:"Aadhaar verification involves uploading a scanned image or photograph of the Aadhaar card. The AI system extracts identity fields such as name, Aadhaar number and address. Computer Vision algorithms analyze the visual layout of the card to confirm authenticity. The extracted details are compared with known patterns to detect anomalies. This method ensures that the document belongs to the person submitting it.",
+
+pan:"PAN card verification ensures the authenticity of tax identity documents. The system reads the PAN number and validates its format using Natural Language Processing techniques. Visual inspection algorithms detect whether the card image has been manipulated. This process helps financial institutions ensure that the identity submitted by the customer is valid and legitimate.",
+
+voter:"Voter ID verification confirms identity using the Election Commission issued voter card. The uploaded document is scanned to extract personal details and unique voter identification numbers. Computer Vision techniques analyze the document structure and verify whether the layout matches official templates. This method helps ensure the integrity of the identity verification process."
+
+}
+
+document.getElementById("docText").innerText=text[type]
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI KYC Verification System</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:240px;
+height:100vh;
+background:#020617;
+position:fixed;
+padding:20px;
+}
+
+.sidebar h2{
+color:#38bdf8;
+}
+
+.sidebar button{
+width:100%;
+padding:12px;
+margin-top:10px;
+background:#1e293b;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:8px;
+font-size:15px;
+}
+
+.sidebar button:hover{
+background:#2563eb;
+}
+
+/* Main */
+
+.main{
+margin-left:260px;
+padding:30px;
+}
+
+.page{
+display:none;
+}
+
+/* Cards */
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.card button{
+margin-top:10px;
+background:#38bdf8;
+border:none;
+padding:8px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* Image Grid */
+
+.imagegrid{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.imagegrid img{
+width:200px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.imagegrid img:hover{
+transform:scale(1.1);
+}
+
+/* Upload */
+
+.uploadbox{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+}
+
+.success{
+color:#22c55e;
+font-weight:bold;
+}
+
+.fraud{
+color:#ef4444;
+font-weight:bold;
+}
+
+/* Inputs */
+
+input{
+padding:10px;
+margin:10px 0;
+width:250px;
+border-radius:6px;
+border:none;
+}
+
+button.verify{
+background:#22c55e;
+border:none;
+padding:10px 20px;
+color:white;
+cursor:pointer;
+border-radius:6px;
+}
+
+button.action{
+background:#6366f1;
+border:none;
+padding:8px 12px;
+color:white;
+cursor:pointer;
+border-radius:6px;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2>KYC AI</h2>
+
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('signup')">Sign Up</button>
+<button onclick="showPage('upload')">Upload KYC</button>
+<button onclick="showPage('modules')">Project Modules</button>
+<button onclick="showPage('technology')">Technology Stack</button>
+<button onclick="showPage('about')">About System</button>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main">
+
+<!-- Dashboard -->
+
+<div id="dashboard" class="page">
+
+<h1>AI Powered Identity Verification</h1>
+
+<div class="card">
+
+<p>
+This system verifies customer identity using Artificial Intelligence for Banking,
+Financial Services, and Insurance (BFSI) institutions. It ensures KYC and AML compliance
+while detecting fraudulent identities.
+</p>
+
+</div>
+
+<h2>Supported KYC Documents</h2>
+
+<div class="imagegrid">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Aadhaar_Logo.svg/512px-Aadhaar_Logo.svg.png">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/72/PAN_card_sample.jpg">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Indian_passport.jpg">
+
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signup" class="page">
+
+<h1>Create User Account</h1>
+
+<div class="card">
+
+<input type="text" placeholder="Full Name"><br>
+
+<input type="email" placeholder="Email Address"><br>
+
+<input type="password" placeholder="Password"><br>
+
+<button class="verify" onclick="signup()">Register</button>
+
+<p id="signupmsg"></p>
+
+</div>
+
+</div>
+
+<!-- UPLOAD -->
+
+<div id="upload" class="page">
+
+<h1>KYC Document Upload</h1>
+
+<div class="uploadbox">
+
+<input type="file" id="fileUpload"><br>
+
+<button class="verify" onclick="verifyDoc()">Verify Document</button>
+
+<br><br>
+
+<img id="preview" width="300">
+
+<p id="status"></p>
+
+</div>
+
+</div>
+
+<!-- MODULES -->
+
+<div id="modules" class="page">
+
+<h1>Project Modules</h1>
+
+<div class="card">
+
+<h3>Module 1 – Data Collection</h3>
+
+<button class="action" onclick="showText('m1')">View Details</button>
+
+<p id="m1"></p>
+
+</div>
+
+<div class="card">
+
+<h3>Module 2 – Identity Verification</h3>
+
+<button class="action" onclick="showText('m2')">View Details</button>
+
+<p id="m2"></p>
+
+</div>
+
+<div class="card">
+
+<h3>Module 3 – Fraud Detection</h3>
+
+<button class="action" onclick="showText('m3')">View Details</button>
+
+<p id="m3"></p>
+
+</div>
+
+<div class="card">
+
+<h3>Module 4 – Compliance & Monitoring</h3>
+
+<button class="action" onclick="showText('m4')">View Details</button>
+
+<p id="m4"></p>
+
+</div>
+
+</div>
+
+<!-- TECHNOLOGY -->
+
+<div id="technology" class="page">
+
+<h1>Technology Stack</h1>
+
+<div class="card">
+
+<h3>Graph Neural Networks</h3>
+
+<button onclick="tech('gnn')">Explain</button>
+
+<p id="gnn"></p>
+
+</div>
+
+<div class="card">
+
+<h3>Natural Language Processing</h3>
+
+<button onclick="tech('nlp')">Explain</button>
+
+<p id="nlp"></p>
+
+</div>
+
+<div class="card">
+
+<h3>Computer Vision</h3>
+
+<button onclick="tech('cv')">Explain</button>
+
+<p id="cv"></p>
+
+</div>
+
+<div class="card">
+
+<h3>Azure OpenAI</h3>
+
+<button onclick="tech('ai')">Explain</button>
+
+<p id="ai"></p>
+
+</div>
+
+</div>
+
+<!-- ABOUT -->
+
+<div id="about" class="page">
+
+<h1>About This System</h1>
+
+<div class="card">
+
+<p>
+AI Powered Identity Verification and Fraud Detection system helps financial
+institutions automatically verify user identities and detect fraudulent KYC submissions.
+The system integrates machine learning, computer vision, and natural language processing
+to analyze identity documents and user behavior patterns.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showPage(page){
+
+let pages=document.querySelectorAll(".page")
+
+pages.forEach(p=>{
+p.style.display="none"
+})
+
+document.getElementById(page).style.display="block"
+
+}
+
+showPage("dashboard")
+
+function signup(){
+document.getElementById("signupmsg").innerHTML="✅ Account Created Successfully"
+}
+
+function verifyDoc(){
+
+let file=document.getElementById("fileUpload").files[0]
+
+if(file){
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+document.getElementById("preview").src=e.target.result
+}
+
+reader.readAsDataURL(file)
+
+let fraud=Math.random()
+
+if(fraud>0.5){
+
+document.getElementById("status").innerHTML=
+"<span class='success'>AI Result: Document Verified Successfully</span>"
+
+}
+
+else{
+
+document.getElementById("status").innerHTML=
+"<span class='fraud'>AI Alert: Possible Fraud Detected</span>"
+
+}
+
+}
+
+else{
+
+document.getElementById("status").innerText="Please upload a document."
+
+}
+
+}
+
+function showText(id){
+
+const data={
+m1:"Collecting customer identity data from documents such as Aadhaar, PAN and Passport.",
+m2:"AI verifies identity using OCR, face recognition and document authentication.",
+m3:"Machine learning algorithms detect suspicious identity patterns.",
+m4:"System ensures regulatory compliance with KYC and AML policies."
+}
+
+document.getElementById(id).innerText=data[id]
+
+}
+
+function tech(id){
+
+const data={
+gnn:"Graph Neural Networks detect relationships between suspicious identities.",
+nlp:"NLP extracts important text from KYC documents.",
+cv:"Computer Vision verifies document authenticity and faces.",
+ai:"Azure OpenAI powers intelligent fraud analysis."
+}
+
+document.getElementById(id).innerText=data[id]
+
+}
+
+</script>
+
+</body>
+</html>

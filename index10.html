@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Powered KYC Verification</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+scroll-behavior:smooth;
+}
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background:#020617;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:35px;
+z-index:1000;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+.hero{
+height:100vh;
+background:url("https://www.prabhatkhabar.com/wp-content/uploads/2024/01/artificial-intelligence-new-1-1.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.heroContent{
+background:rgba(0,0,0,0.6);
+padding:40px;
+border-radius:10px;
+}
+
+.hero h1{
+font-size:48px;
+}
+
+.section{
+padding:90px 10%;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:10px;
+}
+
+.imageSection{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+margin-top:40px;
+}
+
+.imageSection img{
+width:100%;
+border-radius:10px;
+}
+
+.uploadBox{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+width:350px;
+}
+
+button{
+padding:12px 20px;
+background:#22c55e;
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#020617;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#documents">Documents</a>
+<a href="#upload">Verification</a>
+<a href="#technology">Technology</a>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="heroContent">
+
+<h1>AI-Powered Identity Verification and Fraud Detection for KYC Compliance</h1>
+
+<p>
+A smart AI driven platform that automatically verifies identity
+documents and detects fraud during digital onboarding.
+</p>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+
+<h2>Key Features</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>AI Identity Verification</h3>
+<p>Automatically verifies identity documents using computer vision.</p>
+</div>
+
+<div class="card">
+<h3>Fraud Detection</h3>
+<p>Machine learning models detect suspicious patterns in identity data.</p>
+</div>
+
+<div class="card">
+<h3>Digital KYC</h3>
+<p>Users can complete verification online without visiting banks.</p>
+</div>
+
+<div class="card">
+<h3>Secure Compliance</h3>
+<p>Helps organizations follow regulatory KYC and AML guidelines.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- DOCUMENTS -->
+
+<section class="section" id="documents">
+
+<h2>Identity Documents Used for KYC</h2>
+
+<div class="imageSection">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/AadhaarCard.jpg/640px-AadhaarCard.jpg">
+
+<div>
+
+<h3>Aadhaar Card</h3>
+
+<p>
+The Aadhaar card is one of the most widely used identity documents
+in India. The AI system extracts information such as name, address,
+and Aadhaar number from the document using OCR and verifies
+its authenticity using pattern recognition.
+</p>
+
+</div>
+
+</div>
+
+<div class="imageSection">
+
+<div>
+
+<h3>Voter ID Card</h3>
+
+<p>
+The voter ID card is another valid government issued identity
+document used in KYC verification. The AI system analyzes
+the card layout, detects the voter identification number,
+and verifies its legitimacy.
+</p>
+
+</div>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Voter_ID_Card_India.jpg/640px-Voter_ID_Card_India.jpg">
+
+</div>
+
+</section>
+
+<!-- VERIFICATION -->
+
+<section class="section" id="upload">
+
+<h2>AI Document Verification Demo</h2>
+
+<div class="uploadBox">
+
+<input type="file" id="fileUpload">
+
+<button onclick="verifyDoc()">Run Verification</button>
+
+<br><br>
+
+<img id="preview" width="250">
+
+<p id="status"></p>
+
+</div>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section class="section" id="technology">
+
+<h2>AI Technology Pipeline</h2>
+
+<div class="imageSection">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7AG9BcZykrLS3qP1axIaaNs8kb_0MMt_DsQ&s">
+
+<div>
+
+<h3>Artificial Intelligence Workflow</h3>
+
+<p>
+The system integrates Natural Language Processing,
+Computer Vision and Machine Learning models.
+These technologies analyze document images,
+extract identity information and detect fraud patterns
+to automate the KYC verification process.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+AI-Powered Identity Verification and Fraud Detection for KYC Compliance
+
+</footer>
+
+<script>
+
+function verifyDoc(){
+
+let file=document.getElementById("fileUpload").files[0]
+
+if(file){
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+
+document.getElementById("preview").src=e.target.result
+
+}
+
+reader.readAsDataURL(file)
+
+let fraud=Math.random()
+
+if(fraud>0.5){
+
+document.getElementById("status").innerHTML="Document Verified Successfully"
+
+}
+else{
+
+document.getElementById("status").innerHTML="Possible Fraud Detected"
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

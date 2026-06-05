@@ -1,0 +1,353 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI KYC Verification</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background:#020617;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:35px;
+z-index:1000;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background-image:url("https://www.prabhatkhabar.com/wp-content/uploads/2024/01/artificial-intelligence-new-1-1.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.heroBox{
+background:rgba(0,0,0,0.65);
+padding:50px;
+border-radius:12px;
+max-width:800px;
+}
+
+.hero h1{
+font-size:46px;
+margin-bottom:20px;
+}
+
+/* SECTIONS */
+
+.section{
+padding:100px 10%;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:10px;
+}
+
+/* IMAGE LAYOUT */
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+margin-top:40px;
+}
+
+.row img{
+width:100%;
+border-radius:10px;
+}
+
+/* FRAUD BACKGROUND */
+
+.fraud{
+background-image:url("https://evincedev.com/blog/ai-in-fraud-detection-and-prevention/");
+background-size:cover;
+background-position:center;
+}
+
+.fraudBox{
+background:rgba(0,0,0,0.75);
+padding:40px;
+border-radius:10px;
+}
+
+/* UPLOAD */
+
+.upload{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+width:350px;
+}
+
+button{
+padding:12px 20px;
+background:#22c55e;
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+background:#020617;
+margin-top:50px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#documents">Documents</a>
+<a href="#fraud">Fraud Detection</a>
+<a href="#demo">Demo</a>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="heroBox">
+
+<h1>
+AI-Powered Identity Verification and Fraud Detection for KYC Compliance
+</h1>
+
+<p>
+An intelligent system that verifies government identity documents
+using Artificial Intelligence technologies such as Computer Vision,
+Machine Learning and NLP to detect fraud during KYC onboarding.
+</p>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+
+<h2>Key Features of the AI System</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Automated KYC Verification</h3>
+<p>
+The system automatically extracts identity data from documents
+and validates them using AI algorithms.
+</p>
+</div>
+
+<div class="card">
+<h3>Fraud Pattern Detection</h3>
+<p>
+Machine learning identifies suspicious document patterns
+and possible identity manipulation.
+</p>
+</div>
+
+<div class="card">
+<h3>Digital Identity Validation</h3>
+<p>
+Supports Aadhaar, Voter ID and other government documents.
+</p>
+</div>
+
+<div class="card">
+<h3>Secure Compliance</h3>
+<p>
+Ensures organizations comply with regulatory KYC requirements.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- DOCUMENTS -->
+
+<section class="section" id="documents">
+
+<h2>Government Identity Documents Used</h2>
+
+<div class="row">
+
+<img src="https://kyckart.com/_next/image?url=%2Fimages%2Fblog%2FAadhaarMisused.jpg&w=3840&q=75">
+
+<div>
+
+<h3>Aadhaar Identity Verification</h3>
+
+<p>
+The AI system scans Aadhaar card images and extracts important
+fields such as Aadhaar number, name and address using OCR.
+Computer vision models verify the authenticity of the document
+layout and detect tampering.
+</p>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div>
+
+<h3>Voter ID Identity Verification</h3>
+
+<p>
+The voter ID card is also analyzed using AI based
+image recognition. The system verifies the layout,
+extracts voter identification numbers and checks
+for potential duplication or fraud.
+</p>
+
+</div>
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7AG9BcZykrLS3qP1axIaaNs8kb_0MMt_DsQ&s">
+
+</div>
+
+</section>
+
+<!-- FRAUD DETECTION -->
+
+<section class="section fraud" id="fraud">
+
+<div class="fraudBox">
+
+<h2>AI Fraud Detection Engine</h2>
+
+<p>
+
+Fraud detection algorithms analyze identity documents,
+compare them with historical data and detect anomalies
+such as duplicate identities, forged images or
+suspicious verification attempts.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- DEMO -->
+
+<section class="section" id="demo">
+
+<h2>AI Verification Demo</h2>
+
+<div class="upload">
+
+<input type="file" id="fileUpload">
+
+<button onclick="verify()">Verify Document</button>
+
+<br><br>
+
+<img id="preview" width="250">
+
+<p id="result"></p>
+
+</div>
+
+</section>
+
+<footer>
+
+AI-Powered Identity Verification and Fraud Detection for KYC Compliance
+
+</footer>
+
+<script>
+
+function verify(){
+
+let file=document.getElementById("fileUpload").files[0]
+
+if(file){
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+
+document.getElementById("preview").src=e.target.result
+
+}
+
+reader.readAsDataURL(file)
+
+let check=Math.random()
+
+if(check>0.5){
+
+document.getElementById("result").innerHTML="Document Verified Successfully"
+
+}
+else{
+
+document.getElementById("result").innerHTML="Possible Fraud Detected"
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
+```

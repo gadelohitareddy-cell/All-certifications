@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI KYC Verification System</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background:#020617;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:30px;
+z-index:1000;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+.navbar a:hover{
+color:#38bdf8;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(120deg,#0f172a,#1e3a8a);
+}
+
+.hero h1{
+font-size:50px;
+margin-bottom:20px;
+}
+
+.hero p{
+width:60%;
+font-size:18px;
+opacity:0.8;
+}
+
+.btn{
+padding:14px 30px;
+background:#2563eb;
+border:none;
+border-radius:8px;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* SECTIONS */
+
+.section{
+padding:100px 10%;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:12px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+/* UPLOAD */
+
+.uploadBox{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+width:400px;
+}
+
+input{
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+width:100%;
+}
+
+button{
+margin-top:15px;
+padding:12px 20px;
+background:#22c55e;
+border:none;
+border-radius:6px;
+cursor:pointer;
+color:white;
+}
+
+/* TECH */
+
+.techButtons button{
+background:#facc15;
+color:black;
+margin-right:10px;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+background:#020617;
+margin-top:50px;
+}
+
+.success{color:#4ade80;}
+.fraud{color:#f87171;}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#upload">Upload KYC</a>
+<a href="#technology">Technology</a>
+<a href="#system">System</a>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<h1>AI Powered KYC Verification</h1>
+
+<p>
+Next generation digital identity verification platform powered by Artificial
+Intelligence. This system analyzes government identity documents using
+computer vision, machine learning and NLP to verify authenticity and
+detect fraud in financial onboarding processes.
+</p>
+
+<button class="btn" onclick="scrollToUpload()">Start Verification</button>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+
+<h2>System Features</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>AI Identity Verification</h3>
+<p>Automatically verifies Aadhaar, PAN, Voter ID and Ration card documents.</p>
+</div>
+
+<div class="card">
+<h3>Fraud Detection</h3>
+<p>Machine learning detects fake or manipulated identity documents.</p>
+</div>
+
+<div class="card">
+<h3>Secure KYC</h3>
+<p>Ensures regulatory compliance with KYC and AML policies.</p>
+</div>
+
+<div class="card">
+<h3>Digital Onboarding</h3>
+<p>Users can complete verification without visiting banks physically.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- UPLOAD -->
+
+<section class="section" id="upload">
+
+<h2>KYC Document Upload</h2>
+
+<div class="uploadBox">
+
+<input type="file" id="fileUpload">
+
+<button onclick="verifyDoc()">Run AI Verification</button>
+
+<br><br>
+
+<img id="preview" width="300">
+
+<p id="status"></p>
+
+</div>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section class="section" id="technology">
+
+<h2>Technology Pipeline</h2>
+
+<div class="techButtons">
+
+<button onclick="tech('nlp')">NLP</button>
+<button onclick="tech('cv')">Computer Vision</button>
+<button onclick="tech('ml')">Machine Learning</button>
+<button onclick="tech('ai')">AI Integration</button>
+
+</div>
+
+<div class="card">
+
+<ul id="techText"></ul>
+
+</div>
+
+</section>
+
+<!-- SYSTEM -->
+
+<section class="section" id="system">
+
+<h2>Document Examples</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Aadhaar</h3>
+<img width="100%" src="https://images.moneycontrol.com/static-mcnews/2025/04/20250404112835_Aadhaar-card-generated-using-AI.png?impolicy=website&width=770&height=431">
+</div>
+
+<div class="card">
+<h3>PAN Card</h3>
+<img width="100%" src="https://www.pancardapp.com/blog/wp-content/uploads/2019/04/sample-pan-card.jpg">
+</div>
+
+<div class="card">
+<h3>Ration Card</h3>
+<img width="100%" src="https://i.cdn.newsbytesapp.com/images/l97320250820165049.jpeg">
+</div>
+
+<div class="card">
+<h3>Voter ID</h3>
+<img width="100%" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZU3AmQxOIPcoCAbyLdARlgw9U1Nk87mee5Q&s">
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+AI Powered Identity Verification & Fraud Detection System
+
+</footer>
+
+<script>
+
+function scrollToUpload(){
+document.getElementById("upload").scrollIntoView()
+}
+
+function verifyDoc(){
+
+let file=document.getElementById("fileUpload").files[0]
+
+if(file){
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+document.getElementById("preview").src=e.target.result
+}
+
+reader.readAsDataURL(file)
+
+let fraud=Math.random()
+
+if(fraud>0.5){
+document.getElementById("status").innerHTML="<span class='success'>Document Verified Successfully</span>"
+}
+else{
+document.getElementById("status").innerHTML="<span class='fraud'>Possible Fraud Detected</span>"
+}
+
+}
+
+}
+
+function tech(type){
+
+let data={
+
+nlp:[
+"Extracts identity information from document images using OCR.",
+"Recognizes fields such as name, date of birth and address.",
+"Processes textual patterns to identify structured identity data.",
+"Validates document content against known identity formats.",
+"Improves accuracy of identity extraction using AI models."
+],
+
+cv:[
+"Analyzes visual structure of documents.",
+"Detects tampering or image manipulation.",
+"Recognizes official logos and document layouts.",
+"Validates background patterns and fonts.",
+"Ensures authenticity using deep learning image models."
+],
+
+ml:[
+"Trains models to detect fraudulent identity patterns.",
+"Identifies duplicate identities in databases.",
+"Analyzes abnormal user behavior during onboarding.",
+"Predicts fraud probability using classification algorithms.",
+"Continuously improves detection accuracy using training data."
+],
+
+ai:[
+"Combines NLP and computer vision results.",
+"Runs fraud detection models on extracted data.",
+"Performs automated KYC verification decision making.",
+"Generates verification confidence score.",
+"Provides final identity approval or fraud alert."
+]
+
+}
+
+let list=""
+
+data[type].forEach(p=>{
+list+="<li>"+p+"</li>"
+})
+
+document.getElementById("techText").innerHTML=list
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI KYC Verification System</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+}
+
+.sidebar{
+width:220px;
+height:100vh;
+background:#020617;
+position:fixed;
+padding:20px;
+}
+
+.sidebar h2{
+color:#38bdf8;
+}
+
+.sidebar button{
+width:100%;
+padding:12px;
+margin-top:10px;
+background:#1e293b;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:6px;
+}
+
+.sidebar button:hover{
+background:#2563eb;
+}
+
+.main{
+margin-left:240px;
+padding:30px;
+}
+
+.page{
+display:none;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+margin:10px 0;
+border-radius:8px;
+}
+
+.uploadbox{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>KYC AI</h2>
+
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('modules')">Modules</button>
+<button onclick="showPage('upload')">Upload KYC</button>
+<button onclick="showPage('technology')">Technology</button>
+
+</div>
+
+<div class="main">
+
+<!-- Dashboard -->
+
+<div id="dashboard" class="page">
+
+<h1>AI Powered Identity Verification</h1>
+
+<p>
+AI-Powered Identity Verification and Fraud Detection system
+designed for Banking, Financial Services and Insurance sector
+to improve KYC and AML compliance.
+</p>
+
+</div>
+
+
+<!-- Modules -->
+
+<div id="modules" class="page">
+
+<h1>Project Modules</h1>
+
+<div class="card">
+<h3>Module 1</h3>
+<p>Data collection and preprocessing of KYC documents.</p>
+</div>
+
+<div class="card">
+<h3>Module 2</h3>
+<p>AI model development using NLP and Computer Vision.</p>
+</div>
+
+<div class="card">
+<h3>Module 3</h3>
+<p>Fraud detection using Graph Neural Networks.</p>
+</div>
+
+<div class="card">
+<h3>Module 4</h3>
+<p>Model evaluation and continuous improvement.</p>
+</div>
+
+</div>
+
+
+<!-- Upload -->
+
+<div id="upload" class="page">
+
+<h1>Upload KYC Document</h1>
+
+<div class="uploadbox">
+
+<input type="file" id="fileUpload">
+
+<br><br>
+
+<button onclick="verifyDoc()">Verify Document</button>
+
+<p id="status"></p>
+
+</div>
+
+</div>
+
+
+<!-- Technology -->
+
+<div id="technology" class="page">
+
+<h1>Technology Stack</h1>
+
+<div class="card">
+<h3>Graph Neural Networks</h3>
+<p>Detect relationships between identity records.</p>
+</div>
+
+<div class="card">
+<h3>Natural Language Processing</h3>
+<p>Analyze extracted text from KYC documents.</p>
+</div>
+
+<div class="card">
+<h3>Computer Vision</h3>
+<p>Detect document authenticity and identity images.</p>
+</div>
+
+<div class="card">
+<h3>Azure OpenAI Platform</h3>
+<p>AI models for intelligent verification.</p>
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function showPage(page){
+
+let pages=document.querySelectorAll(".page")
+
+pages.forEach(p=>{
+p.style.display="none"
+})
+
+document.getElementById(page).style.display="block"
+
+}
+
+showPage("dashboard")
+
+function verifyDoc(){
+
+let file=document.getElementById("fileUpload").files[0]
+
+if(file){
+document.getElementById("status").innerText=
+"Document uploaded successfully. AI verification running..."
+}
+else{
+document.getElementById("status").innerText=
+"Please upload a document."
+}
+
+}
+
+</script>
+
+</body>
+</html>
